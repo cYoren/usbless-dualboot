@@ -212,3 +212,8 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). Good first issues are labeled and ther
 ## License
 
 MIT — see `LICENSE`.
+
+## Licence and name
+
+MIT, see [LICENSE](LICENSE). The name, the logo, the app icon and the store listings are not part of
+that grant: a fork ships under its own name.
