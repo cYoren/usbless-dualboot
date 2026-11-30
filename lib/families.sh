@@ -77,6 +77,20 @@ family_field() {
   printf '%s' "$(awk -F'\t' -v f="$field" '{print $f}' <<< "$row")"
 }
 
+# Return an explicit override or the first matching table path in a mounted ISO.
+# Empty candidates are valid for families that require explicit kernel/initrd paths.
+USBDB_SELECT_FAMILY_PATH() {
+  local root=$1 candidates=$2 override=$3 path
+  if [[ -n $override ]]; then
+    printf '%s' "$override"
+    return 0
+  fi
+  for path in $candidates; do
+    [[ -f $root/$path ]] && { printf '/%s' "$path"; return 0; }
+  done
+  return 0
+}
+
 # Substitute the ISO file name, carrier label and the ISO's own volume label into a
 # family's parameter template. `CDLABEL=` names the ISO's live filesystem, so passing
 # the carrier label there leaves dracut waiting for a device that never appears.

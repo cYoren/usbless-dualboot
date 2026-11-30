@@ -33,6 +33,7 @@ WINDOWS_NAME = 'win11-lab.iso'
 WINDOWS_BYTES = 8489097216
 ISO_BYTES = 5141966848
 ISO_SHA256 = '8160b1d6266dfe1998d183b19713680263c09669f101e0e41cbcf11f50b6f785'
+UUID_PATTERN = re.compile(r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
 STATE = Path('/var/lib/USBlessLab/kubuntu')
 MEDIA = Path('/mnt/usbdb-lab-media')
 STATE_WINDOWS = MEDIA / 'state-windows'
@@ -93,6 +94,10 @@ def run_both(*args, env=None):
     return text
 
 
+def valid_uuid(value):
+    return bool(UUID_PATTERN.fullmatch(value))
+
+
 def save(report):
     target = STATE / 'state.json'
     temp = target.with_suffix('.new')
@@ -140,7 +145,8 @@ def ensure_media(report, table):
         raise ValueError('Refusing to hide existing files beneath the lab media mount')
     # Each agent has a private mount namespace; reattach existing storage only.
     run('mount', 'UUID=' + report['media_uuid'], MEDIA)
-    if run('findmnt', '-n', '--mountpoint', MEDIA, '-o', 'UUID') != report['media_uuid']:
+    mounted_uuid = run('findmnt', '-n', '--mountpoint', MEDIA, '-o', 'UUID', '--raw')
+    if not valid_uuid(mounted_uuid) or mounted_uuid != report['media_uuid']:
         raise ValueError('Lab media mount identity differs after mounting')
 
 

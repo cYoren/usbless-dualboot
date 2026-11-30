@@ -29,6 +29,10 @@ equal "$(family_field arch 4)" 'archisobasedir=arch img_label=__LABEL__ img_loop
 equal "$(family_field fedora-live 5)" no
 equal "$(family_field debian-installer 1)" ''
 
+mkdir -p "$TMP/custom"
+equal "$(USBDB_SELECT_FAMILY_PATH "$TMP" '' /custom/vmlinuz)" /custom/vmlinuz
+equal "$(USBDB_SELECT_FAMILY_PATH "$TMP" custom/vmlinuz '')" ''
+
 # archiso resolves `img_label`; `img_dev=LABEL=` is not a label lookup.
 equal "$(render_loopback_params "$(family_field arch 4)" arch.iso LINUXINST)" \
   'archisobasedir=arch img_label=LINUXINST img_loop=arch.iso'

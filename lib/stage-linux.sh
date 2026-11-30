@@ -65,7 +65,6 @@ trap cleanup EXIT
 need_root
 mount -o loop,ro "$ISO" "$ISO_MNT"
 
-find_first() { local p; for p in "$@"; do [[ -f "$ISO_MNT/$p" ]] && { printf '/%s' "$p"; return; }; done; return 0; }
 rel() { printf '/%s' "${1#"$ISO_MNT"/}"; }
 
 # Detection and parameters come from one reviewed table (lib/families.sh) instead of
@@ -84,8 +83,8 @@ fi
 
 table_kernel=$(family_field "$FAMILY" 2)
 table_initrd=$(family_field "$FAMILY" 3)
-KERNEL=$([[ -n $table_kernel ]] && find_first "$table_kernel")
-INITRD=$([[ -n $table_initrd ]] && find_first "$table_initrd")
+KERNEL=$(USBDB_SELECT_FAMILY_PATH "$ISO_MNT" "$table_kernel" "$KERNEL_OVERRIDE")
+INITRD=$(USBDB_SELECT_FAMILY_PATH "$ISO_MNT" "$table_initrd" "$INITRD_OVERRIDE")
 # Only a family with no table entry falls back to searching for a plausible pair.
 if [[ -z $KERNEL ]]; then
   k=$(find "$ISO_MNT" -maxdepth 5 -type f \( -name 'vmlinuz*' -o -name 'bzImage' \) -print -quit)
@@ -95,7 +94,6 @@ if [[ -z $INITRD ]]; then
   i=$(find "$ISO_MNT" -maxdepth 5 -type f \( -name 'initrd*' -o -name 'initramfs*' \) -print -quit)
   [[ -z $i ]] || INITRD=$(rel "$i")
 fi
-KERNEL=${KERNEL_OVERRIDE:-$KERNEL}; INITRD=${INITRD_OVERRIDE:-$INITRD}
 [[ -f $ISO_MNT$KERNEL && -f $ISO_MNT$INITRD ]] || die "selected kernel or initrd does not exist in the ISO"
 cleanup; trap - EXIT
 
