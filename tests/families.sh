@@ -17,7 +17,7 @@ mkdir -p "$TMP/live"; equal "$(USBDB_DETECT_FAMILY "$TMP")" live; rm -rf "$TMP/l
 mkdir -p "$TMP/images/pxeboot"; equal "$(USBDB_DETECT_FAMILY "$TMP")" fedora; rm -rf "$TMP/images"
 mkdir -p "$TMP/boot/x86_64/loader" "$TMP/LiveOS"; touch "$TMP/boot/x86_64/loader/linux"
 equal "$(USBDB_DETECT_FAMILY "$TMP")" fedora-live
-rm -rf "$TMP/LiveOS" "$TMP/boot"
+rm -rf "${TMP:?}/LiveOS" "${TMP:?}/boot"
 mkdir -p "$TMP/install.amd" "$TMP/dists"
 equal "$(USBDB_DETECT_FAMILY "$TMP")" debian-installer
 rm -rf "$TMP/install.amd" "$TMP/dists"

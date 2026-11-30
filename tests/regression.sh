@@ -130,7 +130,8 @@ FAKE_SB=unknown
 check 'unknown Secure Boot state refuses an unsigned loader' refuses_logged assert_unsigned_loader_bootable 'test loader'
 FAKE_SB=enabled
 check 'installer boot dry-run reports the refusal without failing' "$CLI" boot --installer --dry-run
-check 'dry-run refusal is a warning, not a change' grep -qi 'would refuse' "$TMP/output"
+check 'direct dry-run refusal is a warning, not a change' assert_unsigned_loader_bootable 'test loader' '' --preview
+check 'direct dry-run refusal names the warning' grep -qi 'would refuse' "$TMP/output"
 check 'dry-run refusal made no firmware writes' test ! -s "$USBDB_TEST_BOOT_WRITES"
 check 'unsigned boot is refused without acknowledgement' rejects "$CLI" boot --installer
 unset -f secure_boot_state
