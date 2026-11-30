@@ -8,6 +8,7 @@ allowlisted guest agent remains the only automation path that returns data.
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -36,7 +37,7 @@ def main():
                         str(folder / 'prompt.png')], check=True, capture_output=True)
         text = subprocess.run(['tesseract', str(folder / 'prompt.png'), '-', '--psm', '6'],
                               capture_output=True, text=True).stdout
-        if 'assword' in text:
+        if re.search(r"\[sudo\]\s+password for [^:\n]+:\s*$", text, re.IGNORECASE | re.MULTILINE):
             vm.type_text(folder, secret['password'], 'us')
             vm.send_keys(folder, ['ret'])
             time.sleep(wait)

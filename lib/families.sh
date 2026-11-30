@@ -82,9 +82,13 @@ family_field() {
 # the carrier label there leaves dracut waiting for a device that never appears.
 render_loopback_params() {
   local params=$1 iso=$2 label=$3 isolabel=${4:-}
-  params=${params//__ISO__/$iso}
-  params=${params//__ISOLABEL__/$isolabel}
-  printf '%s' "${params//__LABEL__/$label}"
+  local iso_token=$'\001' label_token=$'\002' isolabel_token=$'\003'
+  params=${params//__ISO__/$iso_token}
+  params=${params//__LABEL__/$label_token}
+  params=${params//__ISOLABEL__/$isolabel_token}
+  params=${params//${iso_token}/$iso}
+  params=${params//${label_token}/$label}
+  printf '%s' "${params//${isolabel_token}/$isolabel}"
 }
 
 # Reasons a family cannot be attempted, one per line. Empty output and exit 0 mean go;

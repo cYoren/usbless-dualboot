@@ -118,7 +118,7 @@ log "Registering the installer without changing the default boot order..."
 # Creating the same label/loader twice leaves a stale twin that later makes
 # boot --installer ambiguous. Retire previous entries for this installer first.
 while IFS= read -r line; do
-  if [[ $line =~ ^Boot([[:xdigit:]]{4}) && ${line,,} == *'Windows 11 Installer'* && ${line,,} == *"${setup_uuid,,}"* && ${line,,} == *'efi\boot\bootx64.efi'* ]]; then
+  if [[ ${line,,} =~ ^boot([[:xdigit:]]{4}) && ${line,,} == *'windows 11 installer'* && ${line,,} == *"${setup_uuid,,}"* && ${line,,} == *'efi\boot\bootx64.efi'* ]]; then
     efibootmgr -b "${BASH_REMATCH[1]}" -B >/dev/null || die "could not retire a stale installer entry"
   fi
 done <<< "$(efibootmgr -v)"

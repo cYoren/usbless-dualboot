@@ -133,6 +133,10 @@ save_boot_order() {
 # Reads firmware state without changing it. Prints enabled|disabled|unknown.
 secure_boot_state() {
   local var value
+  if [[ -n ${USBDB_TEST_SECURE_BOOT_STATE:-} ]]; then
+    printf '%s' "$USBDB_TEST_SECURE_BOOT_STATE"
+    return 0
+  fi
   var=$(ls /sys/firmware/efi/efivars/SecureBoot-* 2>/dev/null | head -1 || true)
   [[ -n $var ]] || { printf 'unknown'; return 0; }
   value=$(od -An -t u1 -j4 -N1 "$var" 2>/dev/null | tr -d ' \n') || { printf 'unknown'; return 0; }
@@ -143,7 +147,7 @@ secure_boot_state() {
 # the operator passes an explicit, recorded acknowledgement. Never silently proceeds:
 # a wrong boot throws the machine into firmware settings, and users read that as a crash.
 # Usage: assert_unsigned_loader_bootable LOADER_DESCRIPTION [--acknowledge-unsigned] [--preview]
-# `--preview` reports the same verdict without failing, so a dry run stays a dry run.
+# `--preview` reports the same refusal and returns failure without changing firmware.
 assert_unsigned_loader_bootable() {
   local what=$1 acknowledge=${2:-} preview=${3:-} state message
   state=$(secure_boot_state)
@@ -157,7 +161,7 @@ assert_unsigned_loader_bootable() {
         return 0
       fi
       message="Secure Boot is enabled and $what is unsigned. Sign it first (secureboot --prep), disable Secure Boot in firmware, or re-run with --acknowledge-unsigned after reading the warning."
-      if [[ $preview == --preview ]]; then warn "would refuse: $message"; return 0; fi
+      if [[ $preview == --preview ]]; then warn "would refuse: $message"; return 1; fi
       die "$message"
       ;;
     *)
@@ -166,7 +170,7 @@ assert_unsigned_loader_bootable() {
         warn "Secure Boot state is unknown and $what may be refused by firmware. Proceeding because --acknowledge-unsigned was given."
         return 0
       fi
-      if [[ $preview == --preview ]]; then warn "would refuse: $message"; return 0; fi
+      if [[ $preview == --preview ]]; then warn "would refuse: $message"; return 1; fi
       die "$message"
       ;;
   esac
