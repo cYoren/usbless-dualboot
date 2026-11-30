@@ -17,7 +17,8 @@ class MediaMountTests(unittest.TestCase):
 
     def test_foreign_mounted_filesystem_is_never_replaced(self):
         result = subprocess.CompletedProcess([], 0, 'foreign-filesystem\n', '')
-        with patch.object(case.subprocess, 'run', return_value=result), patch.object(case, 'run') as run:
+        with patch.object(case.os.path, 'ismount', return_value=True), \
+                patch.object(case.subprocess, 'run', return_value=result), patch.object(case, 'run') as run:
             with self.assertRaisesRegex(ValueError, 'mount identity differs'):
                 case.ensure_media(self.report, self.table)
             run.assert_not_called()

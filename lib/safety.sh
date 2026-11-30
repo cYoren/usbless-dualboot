@@ -133,10 +133,6 @@ save_boot_order() {
 # Reads firmware state without changing it. Prints enabled|disabled|unknown.
 secure_boot_state() {
   local var value
-  if [[ -n ${USBDB_TEST_SECURE_BOOT_STATE:-} ]]; then
-    printf '%s' "$USBDB_TEST_SECURE_BOOT_STATE"
-    return 0
-  fi
   var=$(ls /sys/firmware/efi/efivars/SecureBoot-* 2>/dev/null | head -1 || true)
   [[ -n $var ]] || { printf 'unknown'; return 0; }
   value=$(od -An -t u1 -j4 -N1 "$var" 2>/dev/null | tr -d ' \n') || { printf 'unknown'; return 0; }
