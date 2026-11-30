@@ -86,6 +86,8 @@ if [[ ! -b $SETUP_PART ]]; then
   [[ -b $SETUP_PART ]] || { partx --add --nr "$inst_partnum" "$DISK"; udevadm settle; }
 fi
 [[ -b $SETUP_PART ]] || die "installer partition device did not appear"
+setup_uuid=$(blkid -s PARTUUID -o value "$SETUP_PART")
+[[ -n $setup_uuid ]] || die "could not read the installer partition identity"
 
 log "Formatting $SETUP_PART as FAT32..."
 wipefs --all "$SETUP_PART" >/dev/null
@@ -113,12 +115,19 @@ OVERSIZED=$(find "$SETUP_MNT" -type f -size +4294967295c -print)
 cleanup; trap - EXIT
 
 log "Registering the installer without changing the default boot order..."
+# Creating the same label/loader twice leaves a stale twin that later makes
+# boot --installer ambiguous. Retire previous entries for this installer first.
+while IFS= read -r line; do
+  if [[ ${line,,} =~ ^boot([[:xdigit:]]{4}) && ${line,,} == *'windows 11 installer'* && ${line,,} == *"${setup_uuid,,}"* && ${line,,} == *'efi\boot\bootx64.efi'* ]]; then
+    efibootmgr -b "${BASH_REMATCH[1]}" -B >/dev/null || die "could not retire a stale installer entry"
+  fi
+done <<< "$(efibootmgr -v)"
 efibootmgr --create-only --disk "$DISK" --part "$inst_partnum" \
   --label 'Windows 11 Installer' --loader '\EFI\BOOT\BOOTX64.EFI'
 
 cfg_set installer_part "$SETUP_PART"
 cfg_set installer_partnum "$inst_partnum"
-cfg_set installer_partuuid "$(blkid -s PARTUUID -o value "$SETUP_PART")"
+cfg_set installer_partuuid "$setup_uuid"
 record_carrier_ownership "$SETUP_PART"
 phase_done stage
 log
