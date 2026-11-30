@@ -162,6 +162,10 @@ assert_unsigned_loader_bootable() {
       ;;
     *)
       message="cannot read Secure Boot state; refusing to schedule an unsigned $what without knowing the firmware policy (re-run with --acknowledge-unsigned to override)"
+      if [[ $acknowledge == --acknowledge-unsigned ]]; then
+        warn "Secure Boot state is unknown and $what may be refused by firmware. Proceeding because --acknowledge-unsigned was given."
+        return 0
+      fi
       if [[ $preview == --preview ]]; then warn "would refuse: $message"; return 0; fi
       die "$message"
       ;;
@@ -169,6 +173,15 @@ assert_unsigned_loader_bootable() {
 }
 
 # True when the plan's generated loader is a usbless-owned unsigned GRUB.
+loader_is_signed() {
+  local loader=${1:-}
+  [[ -f $loader ]] || return 1
+  command -v sbverify >/dev/null 2>&1 || return 1
+  sbverify --list "$loader" >/dev/null 2>&1
+}
+
 plan_loader_is_unsigned() {
-  [[ $(cfg_get '.direction // empty') == add-linux ]]
+  local loader=${1:-$(cfg_get '.esp_mount // empty')/EFI/usbless/grubx64.efi}
+  [[ $(cfg_get '.direction // empty') == add-linux ]] || return 1
+  ! loader_is_signed "$loader"
 }

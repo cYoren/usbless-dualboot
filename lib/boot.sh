@@ -42,8 +42,9 @@ case "$MODE" in
     done <<< "$entries"
     ((${#matches[@]} == 1)) || die "expected one installer UEFI entry matching label, loader and partition UUID; found ${#matches[@]}"
     num=${matches[0]}
-    # The generated GRUB is unsigned; firmware policy decides whether it can run.
-    if ((unsigned)); then
+    loader_path="$(cfg_get '.esp_mount // empty')/EFI/usbless/grubx64.efi"
+    # A generated GRUB may have been signed later by secureboot --prep.
+    if ((unsigned)) && plan_loader_is_unsigned "$loader_path"; then
       if ((DRY)); then
         assert_unsigned_loader_bootable "$label (usbless GRUB, unsigned)" "$ACK_UNSIGNED" --preview
       else

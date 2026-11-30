@@ -76,7 +76,10 @@ FAMILY=$(USBDB_DETECT_FAMILY "$ISO_MNT")
 [[ $FAMILY =~ ^[a-z][a-z0-9-]*$ ]] || die "invalid family name: $FAMILY"
 if ! blockers=$(loopback_blockers "$FAMILY"); then
   printf '%s\n' "$blockers" >&2
-  die "refusing to stage family '$FAMILY' by loopback"
+  if [[ -z $PARAMS_OVERRIDE || $FAMILY == debian-installer ]]; then
+    die "refusing to stage family '$FAMILY' by loopback"
+  fi
+  warn "using the reviewed explicit .linux_params override for family '$FAMILY'"
 fi
 
 table_kernel=$(family_field "$FAMILY" 2)
@@ -201,11 +204,13 @@ rm -f "$GRUB_EFI" "$GRUB_CFG"
 esp_partnum=$(cat "/sys/class/block/$(basename "$ESP_PART")/partition")
 esp_disk=$(lsblk -dno PKNAME "$ESP_PART")
 [[ -n $esp_disk ]] || die "could not determine the ESP's parent disk"
+esp_uuid=$(blkid -s PARTUUID -o value "$ESP_PART")
+[[ -n $esp_uuid ]] || die "could not read the planned ESP identity"
 # Firmware keeps duplicate entries: creating the same label/loader twice leaves a
 # stale twin that later makes boot --installer ambiguous. Retire any previous entry
 # that names this exact owned loader before creating the new one.
 while IFS= read -r line; do
-  if [[ $line =~ ^Boot([[:xdigit:]]{4}) && ${line,,} == *'efi\usbless\grubx64.efi'* ]]; then
+  if [[ $line =~ ^Boot([[:xdigit:]]{4}) && ${line,,} == *"${esp_uuid,,}"* && ${line,,} == *'efi\usbless\grubx64.efi'* ]]; then
     log "Removing stale firmware entry Boot${BASH_REMATCH[1]} for the owned loader"
     efibootmgr -b "${BASH_REMATCH[1]}" -B >/dev/null || die "could not retire a stale installer entry"
   fi
@@ -217,9 +222,9 @@ cfg_set installer_part "$CARRIER"
 cfg_set installer_partnum "$inst_partnum"
 # Used to match the UEFI entry, whose loader is on the ESP, not the ISO carrier.
 # Cleanup must record and validate the carrier's own identity separately.
-cfg_set installer_partuuid "$(blkid -s PARTUUID -o value "$ESP_PART")"
+cfg_set installer_partuuid "$esp_uuid"
 record_carrier_ownership "$CARRIER"
-cfg_set owned_loader_esp_uuid "$(blkid -s PARTUUID -o value "$ESP_PART")"
+cfg_set owned_loader_esp_uuid "$esp_uuid"
 cfg_set owned_loader_sha256 "$(iso_hash "$ESP_MOUNT/EFI/usbless/grubx64.efi")"
 phase_done stage
 log
