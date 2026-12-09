@@ -61,7 +61,7 @@ These are non-negotiable in review:
 - Describe **what changed and why**, plus how you tested it (host, or loopback image).
 - Update docs (`README`, `llms.txt`, `SKILL.md`, `docs/`) when behavior changes.
 - If you change a phase, add or update a case study or a test.
-- PRs run CI: syntax lint, advisory ShellCheck, and the smoke test. Keep it green.
+- There is no CI. Run `make lint` and `make test` before opening a PR.
 
 ## Adding a case study
 
