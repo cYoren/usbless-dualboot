@@ -1,3 +1,4 @@
+<!-- Status: historical release record, append-only, Windows platform only. -->
 # Windows platform development
 
 ## 0.3 development

@@ -1,3 +1,4 @@
+<!-- Status: current. Last verified: 2026-12-25 (classification pass). Index: docs/README.md. -->
 # Third-party acknowledgements
 
 The readiness, ISO verification, installer instructions and recovery workflow were inspired

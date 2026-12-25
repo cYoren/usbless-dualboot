@@ -1,3 +1,4 @@
+<!-- Status: current. Last verified: 2026-12-25 (classification pass). Index: docs/README.md. -->
 # Contributing
 
 Thanks for helping make dual-boot setup safe and USB-free. This project touches partition

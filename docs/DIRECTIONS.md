@@ -1,5 +1,9 @@
 # Directions
 
+Status: current
+Last verified: 2026-12-25 (classification pass, not a line-by-line re-verification).
+Owner: this doc for its topic; index and precedence in `docs/README.md`.
+
 `usbless-dualboot` is organized around a **direction**: which OS is already installed, and
 which one you are adding — always using the internal disk as the installer medium, never a USB.
 

@@ -57,3 +57,29 @@ generated GRUB is unsigned, so Secure Boot must be off or the GRUB signed first.
   Do not repeat stage or clear a repair interruption marker. See `docs/RECOVERY.md`.
 - This Bash CLI runs on Linux. The Windows-native implementation is under `platforms/windows`.
   Validation results must remain specific to the platform, release and tested operation.
+
+## Docs write rules
+
+The docs index is `docs/README.md`: it owns doc status, ownership and
+precedence (code and live tool output > current runbook > plan > archived
+snapshot). A doc with no status header, date or index row is unverified.
+
+- One canonical owner per fact. Validated versus pending coverage is owned by
+  `docs/COVERAGE.md`; README, `llms.txt` and release notes point there and
+  never restate results, counts or pending lists. Windows-platform facts are
+  owned by `platforms/windows/README.md` and never merged into Linux claims.
+- A new doc needs, in the same PR: an index row in `docs/README.md`, a
+  `Status:` header, an owner line, and a supersedes or expiry line. No new
+  top-level doc when an existing canonical doc owns the topic.
+- Snapshots (handoff, session status, audit, dated plan) are born historical
+  with a date in the title. When the session ends, archive them under
+  `docs/archive/` with a banner and a pointer stub at the old path. Never
+  label a dated snapshot `Status: current`, and never point README or
+  `llms.txt` at one as current status.
+- Entry points (README, `llms.txt`, this file) point at the docs index and
+  `docs/COVERAGE.md`, never at a dated snapshot.
+- `SKILL.md` and `integrations/cli-anything/SKILL.md` are agent-loaded
+  skills, exempt from status headers; `docs/case-studies/TEMPLATE.md` is a
+  copy template. `docs/validation/` records are evidence, not guidance, and
+  are never hand-edited to match a doc claim.
+- Fix or flag a wrong doc in the PR that found it.

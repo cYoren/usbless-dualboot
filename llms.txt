@@ -15,6 +15,8 @@ Status: 0.2.0, guarded storage phases with isolated regression tests; generalize
 
 ## Entry points
 - README.md - overview, quickstart, supported matrix, safety.
+- docs/README.md - docs index: status, ownership, precedence. Read before other docs.
+- docs/COVERAGE.md - canonical validated-versus-pending coverage; do not restate it elsewhere.
 - SKILL.md - agent skill: when to use, guardrails, exact workflow.
 - docs/SAFETY.md - destructive-operation policy and recovery.
 - docs/DESIGN.md - architecture, phase model, portability.
