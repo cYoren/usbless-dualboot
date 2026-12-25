@@ -1,6 +1,7 @@
+<!-- Status: current. Last verified: 2026-12-25 (classification pass). Coverage claims are owned by docs/COVERAGE.md; index: docs/README.md. -->
 # usbless-dualboot
 
-> **Experimental development build.** Coverage is incomplete; this is not a production-ready installer or a claim that every catalog entry works. The recorded Windows/Fedora preservation case passed. Kubuntu's large-ISO Linux boot reaches its live environment through an owned NTFS carrier, but its tested live shutdown stalled with ISO-loop write errors. Full installation, clean shutdown, installed ext4 shrink/boot and the remaining firmware, encryption, second-disk and recovery matrix are pending. See [coverage](docs/COVERAGE.md) and [current status](docs/SESSION-STATUS.md).
+> **Experimental development build.** Coverage is incomplete; this is not a production-ready installer or a claim that every catalog entry works. What is validated and what is still pending, per platform and operation, is owned by [coverage](docs/COVERAGE.md); the docs index is [docs/README.md](docs/README.md).
 
 <p align="center"><img src="docs/screenshots/desktop.png" alt="The native USBless Dualboot app showing its raccoon mascot, storage overview and readiness checklist with sample data" width="1100"></p>
 

@@ -1,6 +1,8 @@
 # Graphical app
 
 Status: current
+Last verified: 2026-12-25 (classification pass, not a line-by-line re-verification).
+Owner: this doc for its topic; index and precedence in `docs/README.md`.
 
 The native Qt Quick app wraps the same Bash engine. It runs on Linux and has five screens:
 PC checks, ISO selection, exact plan review, installer preparation, and finishing/recovery.

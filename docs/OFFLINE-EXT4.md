@@ -1,6 +1,8 @@
 # Offline ext4 shrink
 
 Status: current
+Last verified: 2026-12-25 (classification pass, not a line-by-line re-verification).
+Owner: this doc for its topic; index and precedence in `docs/README.md`.
 
 `shrink --offline` supports an unmounted ext4 filesystem, directly on its planned GPT
 partition or inside an already opened LUKS1/LUKS2 mapping. It never unmounts a running

@@ -1,6 +1,8 @@
 # Disposable installation lab
 
 Status: current
+Last verified: 2026-12-25 (classification pass, not a line-by-line re-verification).
+Owner: this doc for its topic; index and precedence in `docs/README.md`.
 
 The lab runs QEMU/KVM and UEFI firmware from the user's cache. Its disks are regular
 files under `.lab/vms`; host block devices are rejected. Windows media is supplied by

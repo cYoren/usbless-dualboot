@@ -1,6 +1,8 @@
 # Progress and recovery
 
 Status: current
+Last verified: 2026-12-25 (classification pass, not a line-by-line re-verification).
+Owner: this doc for its topic; index and precedence in `docs/README.md`.
 
 Always use the same config path used by the plan. `USBDB_CONFIG` overrides the default
 `/var/lib/usbless-dualboot/config.json`; a non-root `plan --write` saves a local JSON file.

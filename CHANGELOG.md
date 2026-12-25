@@ -1,3 +1,4 @@
+<!-- Status: historical release record, append-only. Coverage claims: docs/COVERAGE.md. -->
 # Changelog
 
 ## 0.2.0

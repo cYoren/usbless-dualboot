@@ -1,3 +1,4 @@
+<!-- Status: current, Windows platform only. Last verified: 2026-12-25 (classification pass). -->
 # Contributing to the Windows platform
 
 Use the repository's root `CONTRIBUTING.md`, `AGENTS.md` and safety documentation.

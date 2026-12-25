@@ -1,3 +1,4 @@
+<!-- Status: current, Windows platform only. Last verified: 2026-12-25 (classification pass). Index: ../../docs/README.md. -->
 # USBless Dualboot for Windows
 
 The Windows-native application prepares a Linux installer on an internal disk. It includes

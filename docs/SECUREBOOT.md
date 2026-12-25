@@ -1,6 +1,8 @@
 # Secure Boot (Linux + Windows dual boot)
 
 Status: current
+Last verified: 2026-12-25 (classification pass, not a line-by-line re-verification).
+Owner: this doc for its topic; index and precedence in `docs/README.md`.
 
 Games like Valorant (Vanguard) require Windows 11 with Secure Boot and TPM 2.0 enabled. Enabling
 Secure Boot on a Linux-first machine means signing the Linux boot chain with your own keys while

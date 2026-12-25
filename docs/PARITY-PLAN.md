@@ -1,6 +1,9 @@
 # Open-source installation coverage and acceptance
 
-Status: current
+Status: current (plan)
+Last verified: 2026-12-25 (classification pass, not a line-by-line re-verification).
+Owner: this doc for its topic; index and precedence in `docs/README.md`.
+Expiry: archive with a banner when the completion criteria below are met or superseded; acceptance criteria only, validated state lives in `COVERAGE.md`.
 
 Objective: exceed the pinned Windows-installer baseline in validated coverage and recovery,
 while keeping the application, build scripts, test harness and distributable dependencies

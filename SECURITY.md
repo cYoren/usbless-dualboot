@@ -1,3 +1,4 @@
+<!-- Status: current. Last verified: 2026-12-25 (classification pass). Index: docs/README.md. -->
 # Security reporting
 
 For a security issue, use the repository's private vulnerability reporting feature if

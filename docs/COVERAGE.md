@@ -1,6 +1,9 @@
 # Installation coverage and validation
 
 Status: current
+Last verified: 2026-12-25 (classification pass, not a line-by-line re-verification).
+Owner: this doc for its topic; index and precedence in `docs/README.md`.
+Canonical owner of validated-versus-pending coverage claims. README and llms.txt point here instead of restating results.
 
 USBless Dualboot has a Linux-native Qt Quick application and a Windows-native application.
 The Windows implementation cross-compiles successfully from Linux. This does not yet

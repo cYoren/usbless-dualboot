@@ -1,6 +1,8 @@
 # Case studies
 
 Status: current
+Last verified: 2026-12-25 (classification pass, not a line-by-line re-verification).
+Owner: this doc for its topic; index and precedence in `docs/README.md`.
 
 Real runs on real hardware. Each one records the exact configuration, the steps taken, and the
 lessons learned, so others (and agents) can adapt the method.

@@ -1,6 +1,8 @@
 # Framework integrations
 
 Status: current
+Last verified: 2026-12-25 (classification pass, not a line-by-line re-verification).
+Owner: this doc for its topic; index and precedence in `docs/README.md`.
 
 Two integrations live under `integrations/`. Both are **read-only descriptions or
 read-only companions** of the existing CLI. Neither rewrites the CLI, and neither
