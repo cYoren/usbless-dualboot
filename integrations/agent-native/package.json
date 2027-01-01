@@ -24,7 +24,7 @@
     "typescript": "^5.7.0"
   },
   "overrides": {
-    "better-auth": "1.7.7",
+    "better-auth": "1.7.16",
     "@better-auth/core": "1.7.7",
     "@better-auth/sso": "1.7.7",
     "@better-auth/scim": "1.7.7",
@@ -52,7 +52,8 @@
     "source-map-js": "1.2.2",
     "glob": "14.0.3",
     "zod": "^4.6.6",
-    "minimatch": "11.0.1",
+    "cross-spawn": "7.1.1",
+    "minimatch": "11.0.7",
     "vite": "8.4.4"
   }
 }
